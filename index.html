@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lobby Boxing</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="game-shell">
+      <section class="arena-panel" aria-label="Boxing ring">
+        <canvas id="gameCanvas" width="960" height="540" aria-label="Lobby Boxing game canvas"></canvas>
+        <div class="touch-controls" aria-label="Game controls">
+          <div class="move-pad" aria-label="Movement controls">
+            <button type="button" data-control="up" aria-label="Move up">W</button>
+            <button type="button" data-control="left" aria-label="Move left">A</button>
+            <button type="button" data-control="down" aria-label="Move down">S</button>
+            <button type="button" data-control="right" aria-label="Move right">D</button>
+          </div>
+          <div class="action-pad" aria-label="Fight controls">
+            <button type="button" data-action="jab" aria-label="Jab">JAB</button>
+            <button type="button" data-action="hook" aria-label="Hook">HOOK</button>
+            <button type="button" data-action="body" aria-label="Body shot">BODY</button>
+            <button type="button" data-control="guard" aria-label="Guard">GUARD</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side-panel" aria-label="Game setup and fight status">
+        <header class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <h1>Lobby Boxing</h1>
+            <p id="statusLabel">Pick a mode</p>
+          </div>
+        </header>
+
+        <section class="mode-panel" aria-label="Mode select">
+          <button type="button" id="aiBtn">VS AI</button>
+          <button type="button" id="hostBtn">Create Lobby</button>
+          <button type="button" id="leaveBtn">Leave</button>
+        </section>
+
+        <section class="lobby-card" aria-label="Multiplayer lobby">
+          <div class="code-row">
+            <div>
+              <span>Lobby Code</span>
+              <strong id="lobbyCode">-----</strong>
+            </div>
+            <button type="button" id="copyBtn">Copy</button>
+          </div>
+          <div class="join-row">
+            <input id="joinCode" maxlength="5" autocomplete="off" spellcheck="false" placeholder="Code">
+            <button type="button" id="joinBtn">Join</button>
+          </div>
+        </section>
+
+        <div class="button-row">
+          <button type="button" id="startBtn">Start AI Match</button>
+          <button type="button" id="restartBtn">Restart</button>
+        </div>
+
+        <section class="fighter-card" aria-label="Your fighter">
+          <div class="fighter-row">
+            <span id="localName">You</span>
+            <strong id="modeText">Menu</strong>
+          </div>
+
+          <div class="meter-group">
+            <div class="meter-label">
+              <span>Head</span>
+              <span id="healthText">100 / 100</span>
+            </div>
+            <div class="meter">
+              <span id="healthBar"></span>
+            </div>
+          </div>
+
+          <div class="meter-group">
+            <div class="meter-label">
+              <span>Body</span>
+              <span id="bodyText">118 / 118</span>
+            </div>
+            <div class="meter meter-body">
+              <span id="bodyBar"></span>
+            </div>
+          </div>
+
+          <div class="meter-group">
+            <div class="meter-label">
+              <span>Block</span>
+              <span id="blockText">80 / 80</span>
+            </div>
+            <div class="meter meter-block">
+              <span id="blockBar"></span>
+            </div>
+          </div>
+
+          <div class="meter-group">
+            <div class="meter-label">
+              <span>Stamina</span>
+              <span id="staminaText">100 / 100</span>
+            </div>
+            <div class="meter meter-stamina">
+              <span id="staminaBar"></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="stats-grid" aria-label="Fight stats">
+          <div>
+            <span>Role</span>
+            <strong id="roleText">Solo</strong>
+          </div>
+          <div>
+            <span>Combo</span>
+            <strong id="comboText">0x</strong>
+          </div>
+          <div>
+            <span>Opponent</span>
+            <strong id="enemyText">AI</strong>
+          </div>
+          <div>
+            <span>Clock</span>
+            <strong id="clockText">1:30</strong>
+          </div>
+        </section>
+
+        <section class="fight-feed" aria-live="polite" aria-label="Fight log">
+          <div id="feed"></div>
+        </section>
+      </aside>
+    </main>
+
+    <script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
