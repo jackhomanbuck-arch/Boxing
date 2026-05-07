@@ -16,6 +16,8 @@
 html,
 body {
   min-height: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 body {
@@ -28,7 +30,8 @@ body {
 }
 
 button,
-input {
+input,
+select {
   border-radius: 8px;
   font: inherit;
 }
@@ -40,7 +43,8 @@ button {
   touch-action: manipulation;
 }
 
-input {
+input,
+select {
   width: 100%;
   min-width: 0;
   border: 1px solid rgba(255, 255, 255, 0.18);
@@ -50,6 +54,12 @@ input {
   letter-spacing: 0;
   text-align: center;
   text-transform: uppercase;
+}
+
+select {
+  height: 38px;
+  padding: 0 8px;
+  text-transform: none;
 }
 
 .game-shell {
@@ -126,7 +136,7 @@ input {
 
 .action-pad {
   display: grid;
-  grid-template-columns: repeat(4, minmax(64px, 1fr));
+  grid-template-columns: repeat(5, minmax(58px, 1fr));
   gap: 8px;
 }
 
@@ -147,6 +157,10 @@ input {
 }
 
 .action-pad button:nth-child(4) {
+  background: linear-gradient(180deg, #597de7, #25418f);
+}
+
+.action-pad button:nth-child(5) {
   background: linear-gradient(180deg, #21aaa0, #0d5f5b);
 }
 
@@ -165,8 +179,10 @@ input {
 
 .brand,
 .mode-panel,
+.help-card,
 .lobby-card,
 .fighter-card,
+.settings-card,
 .stats-grid,
 .fight-feed {
   border: 1px solid var(--line);
@@ -209,7 +225,7 @@ input {
 .join-row,
 .button-row {
   display: grid;
-  grid-template-columns: 1fr 1fr 86px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
 }
 
@@ -233,19 +249,106 @@ input {
 }
 
 #hostBtn,
-#joinBtn {
+#joinBtn,
+#localBtn {
   background: linear-gradient(180deg, #21aaa0, #0d5f5b);
 }
 
 #leaveBtn,
 #restartBtn,
-#copyBtn {
+#copyBtn,
+#pauseBtn,
+#showHelpBtn,
+#toggleHelpBtn {
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.16);
 }
 
+.help-card,
 .lobby-card {
   padding: 12px;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.panel-head strong {
+  color: var(--gold);
+}
+
+.panel-head button {
+  min-height: 30px;
+  padding: 0 10px;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.help-card p {
+  margin: 7px 0;
+  color: rgba(255, 247, 232, 0.82);
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.style-row {
+  display: grid;
+  grid-template-columns: 98px minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 9px;
+}
+
+.style-row span {
+  color: rgba(255, 247, 232, 0.72);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.style-preview {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 10px;
+  padding: 9px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.style-preview p {
+  margin: 0;
+  color: rgba(255, 247, 232, 0.78);
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+.stat-line {
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr);
+  align-items: center;
+  gap: 7px;
+  color: rgba(255, 247, 232, 0.72);
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.stat-line i {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.stat-line i::before {
+  content: "";
+  display: block;
+  width: var(--fill);
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #e8b923, #79d1a2);
 }
 
 .code-row {
@@ -363,7 +466,37 @@ input {
 }
 
 .button-row {
-  grid-template-columns: 1fr 96px;
+  grid-template-columns: 1fr 92px 82px;
+}
+
+.settings-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr 92px;
+  gap: 8px;
+  padding: 10px;
+  align-items: center;
+}
+
+.settings-card label {
+  min-height: 36px;
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  color: rgba(255, 247, 232, 0.82);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.settings-card input {
+  width: 16px;
+  height: 16px;
+}
+
+.settings-card button {
+  min-height: 36px;
+  padding: 0 8px;
+  font-size: 0.8rem;
+  font-weight: 900;
 }
 
 .fight-feed {
@@ -400,10 +533,34 @@ input {
 }
 
 @media (max-width: 640px) {
+  .game-shell {
+    width: 100vw;
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+
+  .arena-panel,
+  .side-panel {
+    width: min(366px, 94vw);
+    max-width: min(366px, 94vw);
+    justify-self: center;
+  }
+
+  #gameCanvas {
+    max-width: 100%;
+  }
+
   .touch-controls,
   .mode-panel,
-  .button-row {
+  .button-row,
+  .settings-card {
     grid-template-columns: 1fr;
+  }
+
+  .touch-controls {
+    width: min(366px, 94vw);
+    max-width: min(366px, 94vw);
+    justify-self: center;
   }
 
   .move-pad {
@@ -411,10 +568,41 @@ input {
   }
 
   .action-pad {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: min(280px, 92vw);
+    max-width: min(280px, 92vw);
+    justify-self: center;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .action-pad button {
+    min-height: 52px;
+    padding: 0 4px;
+    font-size: 0.82rem;
   }
 
   .brand h1 {
     font-size: 1.18rem;
+  }
+}
+
+@media (max-width: 420px) {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
+  .arena-panel,
+  .side-panel,
+  .touch-controls {
+    width: 100%;
+    max-width: 366px;
+    justify-self: center;
+  }
+
+  .action-pad {
+    width: 100%;
+    max-width: 260px;
+    justify-self: center;
+    grid-template-columns: 1fr;
   }
 }
